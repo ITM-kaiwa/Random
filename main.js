@@ -274,8 +274,8 @@ document.addEventListener('DOMContentLoaded', () => {
     ttsButton.addEventListener('click', playTTS);
 
     downloadBtn.addEventListener('click', () => {
-        if (history.length === 0) { alert('ダウンロードする履歴がありません。まずは出力ボタンを押してください。'); return; }
-        let content = "【数字の読み方 履歴】\r\n\r\n";
+        if (history.length === 0) { alert('Chưa có lịch sử để tải. Hãy nhấn nút "Tạo số" trước.'); return; }
+        let content = "[Lịch sử đọc số]\r\n\r\n";
         history.forEach(item => { content += `${item.number}, ${item.reading}\r\n`; });
         const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
         const url = URL.createObjectURL(blob);
