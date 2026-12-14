@@ -223,12 +223,20 @@ document.addEventListener('DOMContentLoaded', () => {
     const outputBtn = document.getElementById('outputBtn');
     const numberDisplay = document.getElementById('numberDisplay');
     const readingDisplay = document.getElementById('readingDisplay');
+    const showReadingCheckbox = document.getElementById('showReadingCheckbox');
     const ttsButton = document.getElementById('ttsButton');
     const downloadBtn = document.getElementById('downloadBtn');
     const presetRadios = document.querySelectorAll('input[name="preset"]');
     const settingsToggleBtn = document.getElementById('settingsToggleBtn');
     const settingsContent = document.getElementById('settingsContent');
     const settingsChevron = document.getElementById('settingsChevron');
+
+    function updateReadingDisplay() {
+        readingDisplay.textContent = showReadingCheckbox.checked ? currentReading : '';
+    }
+
+    updateReadingDisplay();
+    showReadingCheckbox.addEventListener('change', updateReadingDisplay);
 
     settingsToggleBtn.addEventListener('click', () => {
         settingsContent.classList.toggle('hidden');
@@ -261,7 +269,7 @@ document.addEventListener('DOMContentLoaded', () => {
         currentReading = getReading(currentNumberStr);
 
         numberDisplay.textContent = formatNumberWithCommas(currentNumberStr);
-        readingDisplay.textContent = currentReading;
+        updateReadingDisplay();
 
         history.push({ number: formatNumberWithCommas(currentNumberStr), reading: currentReading });
 
